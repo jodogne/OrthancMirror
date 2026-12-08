@@ -286,6 +286,8 @@ namespace Orthanc
 
   BuiltinDecoderTranscoderOrder StringToBuiltinDecoderTranscoderOrder(const std::string& str);
 
+  std::string EnumerationToString(BuiltinDecoderTranscoderOrder order);
+
   Verbosity StringToVerbosity(const std::string& str);
 
   ResponseContentFlags StringToResponseContent(const std::string& str);

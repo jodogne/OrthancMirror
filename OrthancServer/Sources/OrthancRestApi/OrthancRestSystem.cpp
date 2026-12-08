@@ -141,6 +141,8 @@ namespace Orthanc
                         "The configured " + std::string(ORTHANC_CONFIG_MAXIMUM_PATIENT_COUNT) + " (new in Orthanc 1.12.4)")
         .SetAnswerField(ORTHANC_CONFIG_MAXIMUM_STORAGE_MODE, RestApiCallDocumentation::Type_String,
                         "The configured " + std::string(ORTHANC_CONFIG_MAXIMUM_STORAGE_MODE) + " (new in Orthanc 1.11.3)")
+        .SetAnswerField(ORTHANC_CONFIG_BUILTIN_DECODER_TRANSCODER_ORDER, RestApiCallDocumentation::Type_String,
+                        "The configured " + std::string(ORTHANC_CONFIG_BUILTIN_DECODER_TRANSCODER_ORDER) + " (new in Orthanc 1.13.2)")
         .SetAnswerField(USER_METADATA, RestApiCallDocumentation::Type_JsonObject,
                         "The configured UserMetadata (new in Orthanc 1.12.0)")
         .SetAnswerField(HAS_LABELS, RestApiCallDocumentation::Type_Boolean,
@@ -187,6 +189,7 @@ namespace Orthanc
       result[ORTHANC_CONFIG_MAXIMUM_PATIENT_COUNT] = lock.GetConfiguration().GetMaximumPatientCount(); // New in Orthanc 1.12.4
       result[ORTHANC_CONFIG_MAXIMUM_STORAGE_MODE] = lock.GetConfiguration().GetMaximumStorageMode(); // New in Orthanc 1.11.3
       result[ORTHANC_CONFIG_DICOM_DEFAULT_RETRIEVE_METHOD] = lock.GetConfiguration().GetDicomDefaultRetrieveMethod();
+      result[ORTHANC_CONFIG_BUILTIN_DECODER_TRANSCODER_ORDER] = EnumerationToString(lock.GetConfiguration().GetBuiltinDecoderTranscoderOrder()); // New in Orthanc 1.13.2
     }
 
     context.ExportPerformanceParameters(result[PERFORMANCE]);

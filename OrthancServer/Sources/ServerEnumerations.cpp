@@ -279,6 +279,22 @@ namespace Orthanc
     }
   }
 
+  
+  std::string EnumerationToString(BuiltinDecoderTranscoderOrder order)
+  {
+    switch (order)
+    {
+      case BuiltinDecoderTranscoderOrder_After:
+        return "After";
+      case BuiltinDecoderTranscoderOrder_Before:
+        return "Before";
+      case BuiltinDecoderTranscoderOrder_Disabled:
+        return "Disabled";
+      default:
+        throw OrthancException(ErrorCode_ParameterOutOfRange);      
+    }
+  }
+
 
   Verbosity StringToVerbosity(const std::string& str)
   {

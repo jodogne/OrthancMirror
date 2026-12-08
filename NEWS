@@ -11,7 +11,13 @@ Maintenance
 
 * Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
   nested sequences.
-  
+
+
+REST API
+--------
+
+* In the "/system" route, added "BuiltinDecoderTranscoderOrder".
+
 
 Version 1.13.1 (2026-11-17)
 ===========================

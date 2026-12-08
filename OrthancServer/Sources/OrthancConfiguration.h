@@ -58,6 +58,7 @@ class DcmDataset;
 #define ORTHANC_CONFIG_DICOM_THREADS_COUNT "DicomThreadsCount"
 #define ORTHANC_CONFIG_INDEX_DIRECTORY "IndexDirectory"
 #define ORTHANC_CONFIG_STORAGE_DIRECTORY "StorageDirectory"
+#define ORTHANC_CONFIG_BUILTIN_DECODER_TRANSCODER_ORDER "BuiltinDecoderTranscoderOrder"
 
 
 
@@ -301,6 +302,11 @@ namespace Orthanc
     std::string GetMaximumStorageMode() const
     {
       return GetStringParameter(ORTHANC_CONFIG_MAXIMUM_STORAGE_MODE);
+    }
+
+    BuiltinDecoderTranscoderOrder GetBuiltinDecoderTranscoderOrder() const
+    {
+      return StringToBuiltinDecoderTranscoderOrder(GetStringParameter(ORTHANC_CONFIG_BUILTIN_DECODER_TRANSCODER_ORDER));
     }
 
     std::string GetDicomDefaultRetrieveMethod() const
