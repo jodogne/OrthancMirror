@@ -389,9 +389,18 @@ namespace Orthanc
   }
 #endif
 
-
   void LuaContext::PushJson(const Json::Value& value)
   {
+    // Make room in the stack for pushing at least 2 "slots" in the stack:
+    // A key and a value.
+    // This grows the Lua stack as the recursion deepens, and fails
+    // cleanly (instead of crashing) once LUAI_MAXSTACK is reached.
+    if (lua_checkstack(lua_, 4) == 0)
+    {
+      throw OrthancException(ErrorCode_JsonToLuaTable,
+                             "Cannot push JSON to Lua: the Lua stack is full");
+    }
+
     if (value.isString())
     {
       const std::string s = value.asString();

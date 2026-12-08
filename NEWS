@@ -5,7 +5,13 @@ General
 -------
 
 * It is now allowed to use `MaximumStorageSize != 0` with `PatientLevelEnabled = true`.
- 
+
+Maintenance
+-----------
+
+* Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
+  nested sequences.
+  
 
 Version 1.13.1 (2026-11-17)
 ===========================
