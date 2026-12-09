@@ -1207,7 +1207,7 @@ namespace Orthanc
     UriComponents uri;
     Toolbox::SplitUriComponents(uri, path);
 
-    LOG(INFO) << "Upload from WebDAV: " << path;
+    LOG(INFO) << "Upload from WebDAV: " << Toolbox::SanitizeForLogs(context_.GetDeidentifiedFileName(path));
 
     MimeType mime;
     std::string content;
@@ -1226,7 +1226,7 @@ namespace Orthanc
         {
           if (!uncompressedFile.empty())
           {
-            LOG(INFO) << "Uploading DICOM file extracted from a ZIP archive in WebDAV: " << filename;
+            LOG(INFO) << "Uploading DICOM file extracted from a ZIP archive in WebDAV: " << Toolbox::SanitizeForLogs(context_.GetDeidentifiedFileName(filename));
 
             std::unique_ptr<DicomInstanceToStore> instance(DicomInstanceToStore::CreateFromBuffer(uncompressedFile));
             instance->SetOrigin(DicomInstanceOrigin::FromWebDav());
@@ -1241,7 +1241,7 @@ namespace Orthanc
             {
               if (e.GetErrorCode() == ErrorCode_BadFileFormat)
               {
-                LOG(ERROR) << "Cannot import non-DICOM file from ZIP archive: " << filename;
+                LOG(ERROR) << "Cannot import non-DICOM file from ZIP archive: " << Toolbox::SanitizeForLogs(context_.GetDeidentifiedFileName(filename));
               }
             }
           }
@@ -1262,7 +1262,7 @@ namespace Orthanc
               result.GetStatus() == StoreStatus_AlreadyStored)
           {
             LOG(INFO) << "Successfully imported DICOM instance from WebDAV: "
-                      << path << " (Orthanc ID: " << publicId << ")";
+                      << Toolbox::SanitizeForLogs(context_.GetDeidentifiedFileName(path)) << " (Orthanc ID: " << publicId << ")";
             success = true;
           }
         }
@@ -1275,7 +1275,7 @@ namespace Orthanc
 
       if (!success)
       {
-        LOG(WARNING) << "Cannot import DICOM instance from WebWAV (maybe not a DICOM file): " << path;
+        LOG(WARNING) << "Cannot import DICOM instance from WebWAV (maybe not a DICOM file): " << Toolbox::SanitizeForLogs(context_.GetDeidentifiedFileName(path));
       }
     }
   }
