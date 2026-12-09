@@ -579,6 +579,8 @@ namespace Orthanc
 
     const std::string& GetDeidentifiedContent(const DicomElement& element) const;
 
+    const std::string& GetDeidentifiedFileName(const std::string& filename) const;
+
     void GetAcceptedTransferSyntaxes(std::set<DicomTransferSyntax>& syntaxes) const;
 
     void SetAcceptedTransferSyntaxes(const std::set<DicomTransferSyntax>& syntaxes);

@@ -11,6 +11,10 @@ Maintenance
 
 * Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
   nested sequences.
+* When ingesting a zip archive:
+  - When DeidentifyLogs is true, don't display the filename anymore since it could contain
+    patient health information.
+  - When DeidentifyLogs is false, sanitize the filename before displaying it in the logs.
 
 
 REST API

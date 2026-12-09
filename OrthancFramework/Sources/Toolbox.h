@@ -419,6 +419,8 @@ namespace Orthanc
                                      bool allowUtf8,
                                      bool allowSlashes);
 
+    static std::string SanitizeForLogs(const std::string& text);
+
     static size_t BoundMemorySizeToCurrentArchitecture(uint64_t size);
 
     static std::string GetHumanFileSize(uint64_t sizeInBytes);

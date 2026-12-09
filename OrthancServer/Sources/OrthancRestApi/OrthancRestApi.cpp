@@ -183,7 +183,7 @@ namespace Orthanc
       {
         if (!content.empty())
         {
-          LOG(INFO) << "Uploading DICOM file from ZIP archive: " << filename;
+          LOG(INFO) << "Uploading DICOM file from ZIP archive: " << Toolbox::SanitizeForLogs(context.GetDeidentifiedFileName(filename));  
 
           std::unique_ptr<DicomInstanceToStore> toStore(DicomInstanceToStore::CreateFromBuffer(content));
           toStore->SetOrigin(DicomInstanceOrigin::FromRest(call));
@@ -202,7 +202,7 @@ namespace Orthanc
           {
             if (e.GetErrorCode() == ErrorCode_BadFileFormat)
             {
-              LOG(ERROR) << "Cannot import non-DICOM file from ZIP archive: " << filename;
+              LOG(ERROR) << "Cannot import non-DICOM file from ZIP archive: " << Toolbox::SanitizeForLogs(context.GetDeidentifiedFileName(filename));
             }
             else if (e.GetErrorCode() == ErrorCode_InexistentTag)
             {
@@ -211,7 +211,7 @@ namespace Orthanc
                * file (new in Orthanc 1.9.7):
                * https://groups.google.com/g/orthanc-users/c/sgBU89o4nhU/m/kbRAYiQUAAAJ
                **/
-              LOG(ERROR) << "Ignoring what is probably a DICOMDIR file within a ZIP archive: \"" << filename << "\"";
+              LOG(ERROR) << "Ignoring what is probably a DICOMDIR file within a ZIP archive: \"" << Toolbox::SanitizeForLogs(context.GetDeidentifiedFileName(filename)) << "\"";
             }
             else
             {

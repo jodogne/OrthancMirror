@@ -3075,6 +3075,23 @@ namespace Orthanc
     return StripSpaces(normalizedAet); // remove any leading/trailing spaces (all leading \t\n\r have already been sanitized before)
   }
 
+  std::string Toolbox::SanitizeForLogs(const std::string& text)
+  {
+    std::string sanitized;
+
+    for (size_t i = 0; i < text.size(); ++i)
+    {
+      if (iscntrl(text[i]))
+      {
+        sanitized.push_back('*');
+      }
+      else
+      {
+        sanitized.push_back(text[i]);
+      }
+    }
+    return sanitized;
+  }
 
   std::string Toolbox::NormalizePath(const std::string& utf8,
                                      bool allowUtf8,

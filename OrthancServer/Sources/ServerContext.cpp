@@ -2312,6 +2312,20 @@ namespace Orthanc
     }
   }
 
+  const std::string& ServerContext::GetDeidentifiedFileName(const std::string& filename) const
+  {
+    static const std::string redactedContent = "*** POTENTIAL PHI ***";
+
+    if (deidentifyLogs_)
+    {
+      return redactedContent;
+    }
+    else
+    {
+      return filename;
+    }
+  }
+
   void ServerContext::SetAcceptedSopClasses(const std::list<std::string>& acceptedSopClasses,
                                             const std::set<std::string>& rejectedSopClasses)
   {
