@@ -360,3 +360,27 @@ diff -urEb dcmtk-3.7.1.orig/ofstd/libsrc/ofuuidgn.cc dcmtk-3.7.1/ofstd/libsrc/of
  
  BEGIN_EXTERN_C
  #ifdef HAVE_SYS_TIME_H
+--- dcmtk-3.7.1.orig/dcmnet/libsrc/dulfsm.cc	2026-12-09 18:41:13.439839464 +0100
++++ dcmtk-3.7.1/dcmnet/libsrc/dulfsm.cc	2026-12-09 18:41:22.795790337 +0100
+@@ -2500,8 +2500,8 @@
+             (*association)->connection = NULL;
+ 
+             OFString msg = "TCP Initialization Error: ";
+-            msg += OFStandard::getLastNetworkErrorCode().message();
+-            msg += " (Timeout)";
++            // patch already in DCMTK/master -> will be in 3.7.2
++            msg += "Connection timed out";  // don't use getLastNetworkErrorCode(), it would report the stale EINPROGRESS from connect()
+             return makeDcmnetCondition(DULC_TCPINITERROR, OF_error, msg.c_str());
+   }
+ #ifndef HAVE_WINSOCK_H
+@@ -2519,6 +2518,10 @@
+             if (socketError)
+             {
+                 // asynchronous error on our socket, bail out.
++                // patch suggested in https://github.com/DCMTK/dcmtk/pull/176
++                // Report the real connect() error (e.g. "Connection refused"),
++                // not the stale EINPROGRESS left over from the non-blocking connect()
++                errno = socketError;
+                 (void) close(s);
+                 (*association)->networkState = NETWORK_DISCONNECTED;
+                 if ((*association)->connection) delete (*association)->connection;
