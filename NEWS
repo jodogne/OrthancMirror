@@ -17,7 +17,7 @@ Maintenance
   - When DeidentifyLogs is false, sanitize the filename before displaying it in the logs.
 * Replaced the 'operation new in progress' error message by a meaningfull error message
   like 'Connection refused' when a DICOM association fails.
-
+* Fix a possible OOB when reading multipart messages on 32bits architecture.
 
 REST API
 --------

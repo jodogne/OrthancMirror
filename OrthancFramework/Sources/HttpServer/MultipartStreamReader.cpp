@@ -93,6 +93,11 @@ namespace Orthanc
       }
       else
       {
+        if (static_cast<int64_t>(static_cast<size_t>(value)) != value)
+        {
+          throw OrthancException(ErrorCode_ParameterOutOfRange, "Size too large for a 32bit architecture");
+        }
+
         target = static_cast<size_t>(value);
         return true;
       }
