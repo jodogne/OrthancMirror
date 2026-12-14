@@ -166,7 +166,10 @@ namespace Orthanc
         {
           throw OrthancException(ErrorCode_DirectoryOverFile, "One of the element of the path is a file");  // no need to retry this error
         }
-
+        else if (er.code() == boost::system::errc::permission_denied)
+        {
+          throw OrthancException(ErrorCode_InternalError, "Permission denied while trying to parent directories");  // no need to retry this error
+        }
         // ignore other errors and retry
       }
 
