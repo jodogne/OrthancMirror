@@ -35,6 +35,16 @@ if ($.browser.msie)
 //$.mobile.page.prototype.options.addBackBtn = true;
 //$.mobile.defaultPageTransition = 'slide';
 
+// Orthanc Explorer is a single document whose pages are all embedded
+// in "explorer.html". Never let jQuery Mobile fetch a page by AJAX:
+// it would insert the body of any URL found in the location hash
+// (e.g. "explorer.html#/instances/.../content/..." or
+// "explorer.html#http://host:port:@other-host/") as HTML in this
+// origin, whatever its Content-Type.
+$(document).bind('pagebeforeload', function(event, data) {
+  event.preventDefault();
+  data.deferred.reject(data.absUrl, data.options);
+});
 
 var LIMIT_RESOURCES = 100;
 

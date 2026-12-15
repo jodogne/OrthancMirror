@@ -9,15 +9,18 @@ General
 Maintenance
 -----------
 
-* Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
-  nested sequences.
 * When ingesting a zip archive:
   - When DeidentifyLogs is true, don't display the filename anymore since it could contain
     patient health information.
   - When DeidentifyLogs is false, sanitize the filename before displaying it in the logs.
-* Replaced the 'operation new in progress' error message by a meaningfull error message
+* Replaced the 'operation now in progress' error message by a meaningfull error message
   like 'Connection refused' when a DICOM association fails.
-* Fix a possible OOB when reading multipart messages on 32bits architecture.
+* Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
+  nested sequences (reported by Facundo Castello).
+* Fix a possible OOB when reading multipart messages on 32bits architecture
+  (reported by Yuvraj Pradhan / github.com/Uvi-12).
+* Fix a XSS in Orthanc Explorer (reported by Federico Muttis / Lepton Security).
+
 
 REST API
 --------
