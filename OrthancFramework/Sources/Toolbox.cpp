@@ -3046,7 +3046,7 @@ namespace Orthanc
 
   // Replaces invalid UTF-8 characters by a replacement.
   std::string Toolbox::SanitizeUtf8(const std::string& s,
-                                    char replacement)
+                                    const std::string& replacement)
   {
     if (s.empty())
     {
@@ -3055,6 +3055,7 @@ namespace Orthanc
 
     const unsigned char* bytes = reinterpret_cast<const unsigned char*>(s.data());
     size_t len = s.size();
+    size_t replacementLength = replacement.size();
 
     std::string result;
     result.reserve(len);
@@ -3068,7 +3069,7 @@ namespace Orthanc
         // Replace the invalid sequence with one occurrence of the
         // replacement character, and skip the continuation bytes
         // that might follow the invalid leading byte
-        result.push_back(replacement);
+        result.append(replacement, 0, replacementLength);
         i++;
         while (i < len &&
                (bytes[i] & 0xc0u) == 0x80u)
