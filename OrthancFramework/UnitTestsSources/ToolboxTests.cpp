@@ -461,6 +461,34 @@ TEST(Toolbox, IsValidUtf8)
   ASSERT_FALSE(Orthanc::Toolbox::IsValidUtf8("\xF0\x28\x8C\x28"));
 }
 
+TEST(Toolbox, SanitizeUtf8)
+{
+  // Valid strings are left unchanged
+  ASSERT_EQ("", Orthanc::Toolbox::SanitizeUtf8(""));
+  ASSERT_EQ("Hello, world!", Orthanc::Toolbox::SanitizeUtf8("Hello, world!"));
+  ASSERT_EQ("\xC2\xA2", Orthanc::Toolbox::SanitizeUtf8("\xC2\xA2"));               // U+00A2 2-byte
+  ASSERT_EQ("\xE2\x82\xAC", Orthanc::Toolbox::SanitizeUtf8("\xE2\x82\xAC"));       // U+20AC 3-byte
+  ASSERT_EQ("\xF0\x9F\x8C\x8D", Orthanc::Toolbox::SanitizeUtf8("\xF0\x9F\x8C\x8D"));  // U+1F30D 4-byte
+  ASSERT_EQ("\xF4\x8F\xBF\xBF", Orthanc::Toolbox::SanitizeUtf8("\xF4\x8F\xBF\xBF"));  // U+10FFFF (max valid)
+
+  // Invalid sequences are replaced by one '*'
+  ASSERT_EQ("* ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20"));         // Invalid continuation (the space is valid)
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xE2\x82"));          // Missing continuation
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\x80"));              // Lone continuation byte
+  ASSERT_EQ("a*", Orthanc::Toolbox::SanitizeUtf8("a\xC0\xAF"));        // Overlong 2-byte
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xE0\x80\xAF"));      // Overlong 3-byte
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xED\xA0\x80"));      // Surrogate (U+D800)
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xF4\x90\x80\x80"));  // > U+10FFFF
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xF0\x9F\x8C"));      // Truncated 4-byte
+  ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xFF"));              // Invalid leading byte
+  ASSERT_EQ("*(*(", Orthanc::Toolbox::SanitizeUtf8("\xF0\x28\x8C\x28"));
+  ASSERT_EQ("Hello \xE2\x82\xAC!*", Orthanc::Toolbox::SanitizeUtf8("Hello \xE2\x82\xAC!\xFF"));
+  ASSERT_EQ("? ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20", '?'));         // Invalid continuation (the space is valid)
+
+  // The output is always a valid UTF-8 string
+  ASSERT_TRUE(Orthanc::Toolbox::IsValidUtf8(Orthanc::Toolbox::SanitizeUtf8("\xC2\x20\xE2\x82\xF0\x9F\x8C\xFF\x80\x80")));
+}
+
 TEST(Toolbox, IsValidAet)
 {
   ASSERT_TRUE(Orthanc::Toolbox::IsValidAet("ABC_DEF"));

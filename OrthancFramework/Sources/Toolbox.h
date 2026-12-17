@@ -411,6 +411,9 @@ namespace Orthanc
 
     static bool IsValidUtf8(const std::string& s);
 
+    static std::string SanitizeUtf8(const std::string& s,
+                                    char replacement = '*');
+
     static bool IsValidAet(const std::string& aet);
 
     static std::string NormalizeAet(const std::string& aet);
