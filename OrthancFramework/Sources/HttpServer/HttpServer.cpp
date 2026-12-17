@@ -1273,6 +1273,19 @@ namespace Orthanc
     return path;
   }
 
+  static void SanitizeHttpHeader(const std::string& name, std::string& value)
+  {
+    // Right now, only sanitize the "user-agent" header because that's the only header where issues have been reported:
+    // (Portuguese version of Osirix containing the 'Vers\xe3o' string which is valid in ISO-8859-1 but invalid in UTF-8)
+    if (name == "user-agent")
+    {
+      // RFC9110 states that HTTP headers field-content shall only contain US-ASCII characters but ISO-8859-1 is historically tolerated.
+      // However, if a python plugin is installed e.g with a RegisterIncomingHttpRequestFilter, any non utf-8 value will be
+      // considered as invalid and raise an exception.
+      // Therefore, we sanitize the value as soon as possible.
+      value = Toolbox::SanitizeUtf8(value, "\xEF\xBF\xBD");   // EF BF BD = U+FFFD in UTF-8 or �
+    }
+  }
 
   static void InternalCallback(HttpOutput& output /* out */,
                                HttpMethod& method /* out */,
@@ -1317,6 +1330,8 @@ namespace Orthanc
       std::string value = request->http_headers[i].value;
 
       std::transform(name.begin(), name.end(), name.begin(), ::tolower);
+      SanitizeHttpHeader(name, value);
+
       headers.insert(std::make_pair(name, value));
       CLOG(TRACE, HTTP) << "HTTP header: [" << name << "]: [" << value << "]";
     }

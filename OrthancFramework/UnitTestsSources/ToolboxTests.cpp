@@ -483,9 +483,10 @@ TEST(Toolbox, SanitizeUtf8)
   ASSERT_EQ("*", Orthanc::Toolbox::SanitizeUtf8("\xFF", "*"));              // Invalid leading byte
   ASSERT_EQ("*(*(", Orthanc::Toolbox::SanitizeUtf8("\xF0\x28\x8C\x28", "*"));
   ASSERT_EQ("Hello \xE2\x82\xAC!*", Orthanc::Toolbox::SanitizeUtf8("Hello \xE2\x82\xAC!\xFF", "*"));
-  ASSERT_EQ("\ff\fd ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20", "\ff\fd"));    
+  ASSERT_EQ("Hello \xE2\x82\xAC!", Orthanc::Toolbox::SanitizeUtf8("Hello \xE2\x82\xAC!\xFF", ""));
+  ASSERT_EQ("\xEF\xBF\xBD ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20", "\xEF\xBF\xBD"));   // EF BF BD = U+FFFD in UTF-8 or �
+  ASSERT_EQ("� ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20", "\xEF\xBF\xBD"));   // EF BF BD = U+FFFD in UTF-8 or �
   ASSERT_EQ("� ", Orthanc::Toolbox::SanitizeUtf8("\xC2\x20", "�"));    
-
 
   // The output is always a valid UTF-8 string
   ASSERT_TRUE(Orthanc::Toolbox::IsValidUtf8(Orthanc::Toolbox::SanitizeUtf8("\xC2\x20\xE2\x82\xF0\x9F\x8C\xFF\x80\x80", "\ff\fd")));

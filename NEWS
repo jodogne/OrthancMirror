@@ -15,6 +15,10 @@ Maintenance
   - When DeidentifyLogs is false, sanitize the filename before displaying it in the logs.
 * Replaced the 'operation now in progress' error message by a meaningfull error message
   like 'Connection refused' when a DICOM association fails.
+* Sanitize "user-agent" HTTP header so it contains only valid UTF-8 characters.
+  This avoids exceptions to be raised when a python plugin is used to filter incoming
+  HTTP queries and a Portuguese OSIRIX version queries Orthanc with a 
+  'Vers\xe3o' string in this HTTP header.
 * Fix a crash in lua callback "OnStoredInstance" when the DICOM file contains deeply
   nested sequences (reported by Facundo Castello).
 * Fix a possible OOB when reading multipart messages on 32bits architecture
